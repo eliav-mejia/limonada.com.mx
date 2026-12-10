@@ -23,7 +23,7 @@ calcula su `<base>` con un script porque GitHub Pages lo sirve en cualquier URL.
 ## Estructura
 
 ```
-index.html                  inicio: banner (video en bucle + botón «Descubre» para bajar), héroe + lámina I, cinta, adelanto del portafolio, manifiesto, garantías, tecnología (video),
+index.html                  inicio: banner (video en bucle + botón «Descubre» para bajar), héroe + lámina I, cinta, adelanto del portafolio, manifiesto, garantías, tecnología,
                             oficio, servicios (etiqueta personalizada), contacto (formulario → correo a ventas@)
 portafolio/index.html       índice sin scroll: dos columnas animadas que llevan a caballero/ y dama/
 portafolio/caballero/       láminas I–IV con ficha (piezas, tela, corte, ocasión)
@@ -71,6 +71,14 @@ del portafolio viven en `LOOKS` dentro de `tools/paginas.py`.
 - Formulario: hoy abre el correo del visitante. Etapa 2: endpoint (Worker o Apps Script) que reciba la solicitud.
 
 ## Versiones
+
+### v1.3.0 — 2026-12-10 · Paleta única «Acero» y sin video de YouTube
+- Color: se queda solo la primera opción del selector, **Acero** (gris acero frío verdiazul), como paleta fija en `:root`
+  de `css/colores.css`. Se retiran las otras ocho paletas, el selector de color del menú en todas las páginas, su lógica en
+  `js/main.js` (se borra `limonada-color` de localStorage; `?color=` ya no hace nada) y sus estilos en `css/layout.css`.
+  `theme-color` #101A19.
+- Tecnología: se retira el iframe de YouTube y el enlace «Ver en YouTube»; quedan título y texto. CSP `frame-src 'none'`;
+  CSS `.video` eliminado.
 
 ### v1.2.8 — 2026-12-10 · Catálogo completo
 - Sección «Catálogo completo» (`#catalogo`) bajo las láminas, con botón en la cabecera de cada página:

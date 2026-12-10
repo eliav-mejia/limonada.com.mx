@@ -1,4 +1,4 @@
-/* Limonada · estilo Premium (único, fijo en <html data-style="premium">) × 9 paletas grises/oscuras, menú, aparición al desplazar y
+/* Limonada · estilo Premium (único, fijo en <html data-style="premium">) con paleta única «Acero», menú, aparición al desplazar y
    formulario por correo. Sin dependencias. */
 (function () {
   'use strict';
@@ -7,22 +7,10 @@
   root.classList.add('js');
 
   // v1.2.6: solo el estilo Premium (data-style="premium" fijo en cada página; sin menú de estilos).
-  // Color (v1.2.7): nueve paletas solo grises y oscuras. Grafito es la base (sin atributo). Se recuerda en localStorage; ?color=… la fija desde un enlace.
+  // v1.3.0: una sola paleta («Acero», css/colores.css); sin selector de color.
   root.dataset.style = 'premium';
-  var EJES = {
-    color: { attr: 'color', key: 'limonada-color', base: 'grafito',
-             valores: ['acero', 'musgo', 'tormenta', 'pizarra', 'humo', 'grafito', 'carbon', 'plomo', 'onix'] }
-  };
-  var poner = function (eje, v) {
-    var e = EJES[eje];
-    if (e.valores.indexOf(v) < 0 || v === e.base) delete root.dataset[e.attr]; else root.dataset[e.attr] = v;
-  };
-  var actual = function (eje) { return root.dataset[EJES[eje].attr] || EJES[eje].base; };
-  Object.keys(EJES).forEach(function (eje) {
-    try { poner(eje, localStorage.getItem(EJES[eje].key)); } catch (e) {}
-    var pedido = (location.search.match(new RegExp('[?&]' + eje + '=([a-z]+)')) || [])[1];
-    if (pedido) { poner(eje, pedido); try { localStorage.setItem(EJES[eje].key, actual(eje)); } catch (e) {} }
-  });
+  delete root.dataset.color;
+  try { localStorage.removeItem('limonada-color'); } catch (e) {}
 
   document.addEventListener('DOMContentLoaded', function () {
     // Menú móvil
@@ -40,20 +28,6 @@
         });
       });
     }
-
-    // Selector de color (nueve paletas)
-    var sincronizar = function () {
-      document.querySelectorAll('[data-set-color]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setColor === actual('color'))); });
-    };
-    document.addEventListener('click', function (ev) {
-      var b = ev.target.closest && ev.target.closest('[data-set-color]');
-      if (!b) return;
-      var eje = 'color';
-      poner(eje, b.dataset.setColor);
-      try { localStorage.setItem(EJES[eje].key, actual(eje)); } catch (e) {}
-      sincronizar();
-    });
-    sincronizar();
 
     // Banner: sin movimiento si el sistema pide reducirlo (queda el cartel fijo)
     var banner = document.querySelector('.banner__video');
