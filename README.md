@@ -53,6 +53,8 @@ img/banner/                 v1.2.3: banner del inicio. banner.webm (0.96 MB) + b
 img/fotos/*.jpg             SOLO fotos de fondo blanco (v1.2.2): 02-consejo, 03-tres-piezas (caballero) y 05–08 (dama).
                             Retiradas: 01-ejecutivo (degradado lila), 04-gala (muro de piedra), 09-terraza y 10-rosa (exteriores)
 tools/estilo-premium/       fuente Tailwind del estilo Premium: cd tools/estilo-premium && npm install && npm run build
+tools/catalogo.py           v1.2.8: catálogo completo → img/catalogo/{caballero,dama}/ y bloque #catalogo de portafolio/caballero y dama
+                            (python3 tools/catalogo.py <carpeta limonada_imagenes>; necesita ffmpeg)
 tools/laminas.py            generaba los figurines SVG anteriores (ya no se usan)
 tools/paginas.py            genera portafolio/, privacidad/ y 404.html con la cabecera y el pie de index.html
 _headers                    cabeceras y CSP (Cloudflare Pages / Netlify; GitHub Pages lo ignora)
@@ -69,6 +71,13 @@ del portafolio viven en `LOOKS` dentro de `tools/paginas.py`.
 - Formulario: hoy abre el correo del visitante. Etapa 2: endpoint (Worker o Apps Script) que reciba la solicitud.
 
 ## Versiones
+
+### v1.2.8 — 2026-12-10 · Catálogo completo
+- Sección «Catálogo completo» (`#catalogo`) bajo las láminas, con botón en la cabecera de cada página:
+  **dama** 38 modelos (31 conjuntos, 4 sacos casuales, 3 vestidos) en 101 fotos 600×900; **caballero** 11 modelos en 11
+  fotos 400×500. Cada modelo desliza entre sus vistas (scroll-snap, sin JS) y lleva «Cotizar».
+- Fuente: fotos del catálogo de limonada.com.mx (WordPress, `wp-content/uploads`) descargadas el 3 dic 2026.
+- Las fotos de caballero incluyen fondos no blancos (regla de v1.2.2 solo para láminas): confirmar con la clienta.
 
 ### v1.2.3 — 2026-11-06 · Banner principal animado
 - Arriba del inicio, bajo la cabecera: la animación del taller (`Diseno-sin-titulo-1.gif`) como video en bucle, sin sonido y a
