@@ -82,11 +82,12 @@
   var ORIGIN_KEY = 'limonada-origen';
   var origen = (function () {
     var q = new URLSearchParams(location.search), o = null;
-    try { o = JSON.parse(sessionStorage.getItem(ORIGIN_KEY) || 'null'); } catch (e) {}
+    try { o = window.lmConsentimiento && window.lmConsentimiento.analitica ? JSON.parse(sessionStorage.getItem(ORIGIN_KEY) || 'null') : null; } catch (e) {}
     if (!o || q.get('utm_source')) {
       var ref = document.referrer && document.referrer.indexOf(location.origin) !== 0 ? document.referrer : '';
       o = { utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', referrer: ref.slice(0, 200) };
-      try { sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(o)); } catch (e) {}
+      // Solo con consentimiento (consentimiento-cookies.js); sin él, el origen vive en memoria para esta página.
+      if (window.lmConsentimiento && window.lmConsentimiento.analitica) { try { sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(o)); } catch (e) {} }
     }
     return o;
   })();
