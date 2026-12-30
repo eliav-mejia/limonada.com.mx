@@ -29,6 +29,8 @@ portafolio/index.html       índice sin scroll: dos columnas animadas que llevan
 portafolio/caballero/       láminas I–IV con ficha (piezas, tela, corte, ocasión)
 portafolio/dama/            láminas V–VIII con ficha
 privacidad/index.html       aviso de privacidad (texto base: revisar con asesoría legal)
+vestidos/index.html         redirige a portafolio/dama/ (URL del sitio anterior)
+distribuidores-new/         mapa de México (SVG en línea, Natural Earth) con la CDMX en verde
 404.html                    redirige al inicio toda URL inexistente (ver «Decisión» abajo; se edita a mano)
 img/favicon.svg             cuello de camisa verde; favicon.ico (raíz) es la copia 16/32/48 px para navegadores y buscadores
 css/site.css                capa 1: tokens y base
@@ -83,11 +85,14 @@ visitas y para que el inicio sea la página principal a posicionar.
   la experiencia del visitante, pero **no garantiza transferir posicionamiento**; Google irá retirando las URL antiguas.
 - Un 301 masivo al inicio tampoco lo garantiza: Google suele tratarlo como «soft 404» si el destino no equivale a la página
   original.
-- Mientras el inicio lleve `noindex` (regla S1, fase interna) **no puede posicionarse** en Google.
+- El inicio llevó `noindex` (regla S1) hasta la v1.4.0; Google necesita volver a rastrearlo para mostrarlo.
 - Un enlace interno roto también acaba en el inicio sin error visible: revisar enlaces antes de publicar.
 
+**Excepciones con destino propio.** `/vestidos/` → `/portafolio/dama/` (página con redirección inmediata, que Google sí
+interpreta como permanente). `/distribuidores-new/` conserva su URL anterior con una página nueva.
+
 **Siguientes pasos.**
-1. Retirar `noindex` y declarar el sitemap (reglas S1–S3) cuando se apruebe la salida pública.
+1. ~~Retirar `noindex` y declarar el sitemap (reglas S1 y S3).~~ Hecho en la v1.4.0; falta enviar el sitemap en Search Console.
 2. En Search Console, exportar las URL antiguas con clics y enlaces externos.
 3. Crear en Cloudflare (Redirect Rules) un 301 de cada una a su equivalente (p. ej. trajes de dama → `/portafolio/dama/`);
    el resto sigue con esta regla general.
@@ -99,6 +104,11 @@ visitas y para que el inicio sea la página principal a posicionar.
 - Formulario: hoy abre el correo del visitante. Etapa 2: endpoint (Worker o Apps Script) que reciba la solicitud.
 
 ## Versiones
+
+### v1.4.0 — 2026-12-30 · Abierto a buscadores, distribuidores y vestidos
+- Se retira `noindex` de inicio, portafolio y privacidad (regla S1) y `robots.txt` vuelve a declarar el sitemap (regla S3).
+- `/vestidos/` redirige a `/portafolio/dama/`; página nueva `/distribuidores-new/` con mapa de México y CDMX en verde.
+- Portafolio de dama: los títulos pasan a Conjunto, Saco y falda, Vestido y Saco.
 
 ### v1.3.1 — 2026-12-30 · 404 al inicio y nuevo favicon
 - Las URL inexistentes redirigen al inicio (ver «Decisión: las URL inexistentes llevan al inicio»).
