@@ -18,7 +18,7 @@ python3 -m http.server 8126   # desde esta carpeta → http://localhost:8126   (
 ```
 
 Todas las rutas son relativas: funciona en la raíz del dominio y en la subcarpeta de github.io. Excepción: `404.html`
-calcula su `<base>` con un script porque GitHub Pages lo sirve en cualquier URL.
+calcula la raíz del sitio con un script porque GitHub Pages lo sirve en cualquier URL.
 
 ## Estructura
 
@@ -29,7 +29,8 @@ portafolio/index.html       índice sin scroll: dos columnas animadas que llevan
 portafolio/caballero/       láminas I–IV con ficha (piezas, tela, corte, ocasión)
 portafolio/dama/            láminas V–VIII con ficha
 privacidad/index.html       aviso de privacidad (texto base: revisar con asesoría legal)
-404.html                    no encontrada
+404.html                    redirige al inicio toda URL inexistente (ver «Decisión» abajo; se edita a mano)
+img/favicon.svg             cuello de camisa verde; favicon.ico (raíz) es la copia 16/32/48 px para navegadores y buscadores
 css/site.css                capa 1: tokens y base
 css/layout.css              capa 2: estructura (contenedor, cabecera, rejillas, pie)
 css/brand.css               capa 3: componentes de marca (láminas, sello, cinta, garantías, etiqueta…)
@@ -56,13 +57,40 @@ tools/estilo-premium/       fuente Tailwind del estilo Premium: cd tools/estilo-
 tools/catalogo.py           v1.2.8: catálogo completo → img/catalogo/{caballero,dama}/ y bloque #catalogo de portafolio/caballero y dama
                             (python3 tools/catalogo.py <carpeta limonada_imagenes>; necesita ffmpeg)
 tools/laminas.py            generaba los figurines SVG anteriores (ya no se usan)
-tools/paginas.py            genera portafolio/, privacidad/ y 404.html con la cabecera y el pie de index.html
+tools/paginas.py            genera portafolio/ y privacidad/ con la cabecera y el pie de index.html
 _headers                    cabeceras y CSP (Cloudflare Pages / Netlify; GitHub Pages lo ignora)
 robots.txt · sitemap.xml · .well-known/tdmrep.json
 ```
 
 **Flujo de edición:** cabecera, pie o `<head>` se cambian en `index.html` y luego `python3 tools/paginas.py`. Los textos
 del portafolio viven en `LOOKS` dentro de `tools/paginas.py`.
+
+## Decisión: las URL inexistentes llevan al inicio
+**Fecha:** 2026-12-30 · **Estado:** vigente
+
+**Contexto.** El sitio cambió de servidor (WordPress → sitio estático en GitHub Pages tras Cloudflare) sin migrar contenido
+ni mapear las URL anteriores. Google conserva resultados posicionados que apuntan a páginas que ya no existen y quien hacía
+clic veía un error 404.
+
+**Decisión.** `404.html` envía de inmediato al inicio cualquier URL inexistente. Conserva los parámetros (`utm_…`, `gclid`)
+y reemplaza la entrada del historial, de modo que «Atrás» regresa a Google.
+
+**Estrategia.** Concentrar en la página de inicio el tráfico que aún llega por los enlaces antiguos, para no perder esas
+visitas y para que el inicio sea la página principal a posicionar.
+
+**Límites.**
+- GitHub Pages no permite redirecciones 301: la respuesta sigue siendo HTTP 404 y el salto ocurre en el navegador. Resuelve
+  la experiencia del visitante, pero **no garantiza transferir posicionamiento**; Google irá retirando las URL antiguas.
+- Un 301 masivo al inicio tampoco lo garantiza: Google suele tratarlo como «soft 404» si el destino no equivale a la página
+  original.
+- Mientras el inicio lleve `noindex` (regla S1, fase interna) **no puede posicionarse** en Google.
+- Un enlace interno roto también acaba en el inicio sin error visible: revisar enlaces antes de publicar.
+
+**Siguientes pasos.**
+1. Retirar `noindex` y declarar el sitemap (reglas S1–S3) cuando se apruebe la salida pública.
+2. En Search Console, exportar las URL antiguas con clics y enlaces externos.
+3. Crear en Cloudflare (Redirect Rules) un 301 de cada una a su equivalente (p. ej. trajes de dama → `/portafolio/dama/`);
+   el resto sigue con esta regla general.
 
 ## Pendiente con el cliente
 - Fotografías propias en alta resolución (las de caballero del catálogo son 400×500 con marca de agua).
@@ -71,6 +99,10 @@ del portafolio viven en `LOOKS` dentro de `tools/paginas.py`.
 - Formulario: hoy abre el correo del visitante. Etapa 2: endpoint (Worker o Apps Script) que reciba la solicitud.
 
 ## Versiones
+
+### v1.3.1 — 2026-12-30 · 404 al inicio y nuevo favicon
+- Las URL inexistentes redirigen al inicio (ver «Decisión: las URL inexistentes llevan al inicio»).
+- Favicon: cuello de camisa verde en `img/favicon.svg` y `favicon.ico`; `?v=2` evita la copia en caché del anterior.
 
 ### v1.3.0 — 2026-12-10 · Paleta única «Acero» y sin video de YouTube
 - Color: se queda solo la primera opción del selector, **Acero** (gris acero frío verdiazul), como paleta fija en `:root`

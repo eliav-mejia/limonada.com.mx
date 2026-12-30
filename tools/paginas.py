@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Genera portafolio/, privacidad/ y 404.html reutilizando la cabecera y el pie de index.html.
+"""Genera portafolio/ y privacidad/ reutilizando la cabecera y el pie de index.html.
 
 Uso:  python3 tools/paginas.py      (desde la raíz del sitio; editar index.html primero si cambia la cabecera o el pie)
+
+404.html se edita a mano: redirige al inicio (ver README).
 
 Las rutas son relativas para que el sitio funcione en limonada.com.mx/ y en eliav-mejia.github.io/limonada.com.mx/.
 """
@@ -42,7 +44,7 @@ def page(path, title, description, body, prefix, current=None, robots=None, base
 {base or ""}  <title>{title}</title>
   <meta name="description" content="{description}">
 {canonical}{meta_robots}  <meta name="theme-color" content="#14213d">
-  <link rel="icon" href="{prefix}img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{prefix}img/favicon.svg?v=2" type="image/svg+xml">
 {relink(HEAD_LINKS, prefix)}</head>
 <body>
 {top}  <main id="main">
@@ -150,27 +152,8 @@ def privacidad():
                 body, "../")
 
 
-def no_encontrada():
-    # 404.html se sirve en cualquier ruta: <base> fija la raíz del sitio (dominio propio o /limonada.com.mx/ en github.io).
-    base = ('  <script>(function(){var p=location.pathname,r=p.indexOf("/limonada.com.mx/")===0?"/limonada.com.mx/":"/";'
-            'document.write(\'<base href="\'+r+\'">\');})();</script>\n')
-    body = """    <section class="section">
-      <div class="container" style="text-align:center">
-        <p class="eyebrow">Error 404</p>
-        <h1 class="display" style="margin-top:20px">Esta prenda <em>no</em> está en el perchero.</h1>
-        <p class="lede" style="margin:28px auto 0">La página que buscas cambió de lugar. Revisa el portafolio o vuelve al inicio.</p>
-        <div class="actions" style="justify-content:center;margin-top:36px">
-          <a class="btn btn--lemon" href="portafolio/">Ver el portafolio <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="./">Ir al inicio</a>
-        </div>
-      </div>
-    </section>
-"""
-    return page(None, "Página no encontrada · Limonada", "La página que buscas no existe.", body, "", robots="noindex", base=base)
-
-
 def main():
-    out = {"portafolio/index.html": portafolio(), "privacidad/index.html": privacidad(), "404.html": no_encontrada()}
+    out = {"portafolio/index.html": portafolio(), "privacidad/index.html": privacidad()}
     for rel, html in out.items():
         p = ROOT / rel
         p.parent.mkdir(parents=True, exist_ok=True)
