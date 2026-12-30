@@ -1,88 +1,25 @@
 <!DOCTYPE html>
-<html lang="es-MX" class="no-js" data-style="premium">
+<html lang="es-MX">
 <head>
   <meta charset="UTF-8">
-  <script src="consentimiento-cookies.js" data-clave="limonada-cookies" data-politica="politica-de-cookies.html"></script>
+  <!-- Toda URL inexistente lleva al inicio. Motivo y límites: README.md § «Decisión: las URL inexistentes llevan al inicio». -->
+  <script>
+    (function () {
+      // En github.io el sitio vive en una subcarpeta; en el dominio propio, en la raíz.
+      var inicio = /\.github\.io$/.test(location.hostname) ? "/limonada.com.mx/" : "/";
+      // Si falta el propio inicio no se redirige: evita un bucle. Se conserva ?utm_…, ?gclid…
+      if (location.pathname !== inicio) location.replace(inicio + location.search);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){var p=location.pathname,r=p.indexOf("/limonada.com.mx/")===0?"/limonada.com.mx/":"/";document.write('<base href="'+r+'">');})();</script>
-  <title>Página no encontrada · Limonada</title>
-  <meta name="description" content="La página que buscas no existe.">
+  <title>Limonada · Sastrería ejecutiva</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#101A19">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/brand.css">
-  <link rel="stylesheet" href="css/colores.css">
-  <link rel="stylesheet" href="css/premium.css">
-  <script src="js/main.js"></script>
-  <script src="js/whatsapp.js" defer></script>
+  <link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#fff;color:#101A19}a{color:inherit}</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
-
-  <div class="topline">
-    <div class="container">
-      <span>Est. 1997 · Ciudad de México</span>
-      <span>Sastrería ejecutiva · Caballero &amp; Dama</span>
-      <a href="mailto:ventas@limonada.com.mx">ventas@limonada.com.mx</a>
-    </div>
-  </div>
-
-  <header class="site-header scheme-blue">
-    <nav class="container nav" aria-label="Principal">
-      <a class="logo" href="./" aria-label="Limonada, inicio">
-        <img class="logo__img" src="img/logo-limonada.png" alt="Limonada, más que uniformes" width="400" height="79">
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#garantias">Garantías</a></li>
-        <li><a href="#oficio">Oficio</a></li>
-        <li><a href="#tecnologia">Tecnologías</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="section scheme-warm">
-      <div class="container" style="text-align:center">
-        <p class="eyebrow">Error 404</p>
-        <h1 class="display" style="margin-top:20px">Esta prenda <em>no</em> está en el perchero.</h1>
-        <p class="lede" style="margin:28px auto 0">La página que buscas cambió de lugar. Revisa el portafolio o vuelve al inicio.</p>
-        <div class="actions" style="justify-content:center;margin-top:36px">
-          <a class="btn btn--lemon" href="portafolio/">Ver el portafolio <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="./">Ir al inicio</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer scheme-warm">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="logo" href="./"><span><span class="logo__name">limonada<span class="logo__dot">.</span><i>com</i><span class="logo__dot">.</span><i>mx</i></span></span></a>
-          <p style="margin-top:20px;max-width:40ch;opacity:.8">Trajes a la medida para caballero y dama y uniformes ejecutivos para empresas y organizaciones.</p>
-        </div>
-        <div>
-          <h4>Sitio</h4>
-          <ul><li><a href="portafolio/">Portafolio</a></li><li><a href="#oficio">Oficio</a></li><li><a href="#tecnologia">Tecnología</a></li><li><a href="#garantias">Garantías</a></li><li><a href="#servicios">Servicios</a></li><li><a href="privacidad/">Aviso de privacidad</a></li>
-<li><a data-lm-cookies href="politica-de-cookies.html">Política de cookies</a></li>
-<li><a href="#preferencias-cookies" data-preferencias-cookies>Preferencias de cookies</a></li></ul>
-        </div>
-        <div>
-          <h4>Taller</h4>
-          <ul><li><a href="mailto:ventas@limonada.com.mx">ventas@limonada.com.mx</a></li><li><a href="tel:+525590127903">+55 9012 7903</a></li><li>Fray Servando Teresa de Mier #277, Piso 8, Int. 801, Col. Tránsito, 06820, CDMX</li></ul>
-        </div>
-      </div>
-      <p class="footer-sign">Hecho a la <em>medida</em>.</p>
-      <div class="footer-base"><span>© <span data-year>2026</span> Limonada · limonada.com.mx</span><span>Desde 1997 · Ciudad de México</span></div>
-    </div>
-  </footer>
+  <p><a href="/">Ir al inicio de Limonada</a></p>
 </body>
 </html>
